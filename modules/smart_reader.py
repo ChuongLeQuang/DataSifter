@@ -2,13 +2,13 @@ import pandas as pd
 import chardet
 import os
 import logging
-# Nhập hàm tính toán của bạn vào module reader
+# Nhập hàm Tinh toán của bạn vào module reader
 from .chunk_calculator import calculate_optimal_chunk_size
 
 
 class SmartFileReader:
     def __init__(self):
-        # Không cần thiết lập chunk_size tĩnh ở đây nữa
+        # Không cần thiết lập chunk_size Tinh ở đây nữa
         self.fallback_encodings = ['utf-8', 'utf-8-sig', 'cp1252', 'latin1', 'iso-8859-1', 'cp1258']
 
     @staticmethod
@@ -30,7 +30,7 @@ class SmartFileReader:
             detected = self._detect_encoding(file_path)
             encodings = [detected] + [e for e in self.fallback_encodings if e != detected]
 
-            # [TÍCH HỢP] Gọi hàm tính toán chunk tối ưu riêng cho file này
+            # [TÍCH HỢP] Gọi hàm Tinh toán chunk tối ưu ring cho file này
             dynamic_chunk_size = calculate_optimal_chunk_size(file_path)
 
             for enc in encodings:
@@ -46,7 +46,7 @@ class SmartFileReader:
                     }
 
                     # Dùng hai dấu sao (**) để bung Dictionary vào hàm
-                    # PyCharm sẽ hoàn toàn "đầu hàng" và không check lỗi dòng này nữa!
+                    # PyCharm sẽ hon toàn "đầu hàng" và không check lỗi dòng này nữa!
                     chunks = pd.read_csv(**csv_configs)
 
                     for chunk in chunks:
@@ -57,7 +57,7 @@ class SmartFileReader:
             logging.error(f"[-] Không thể đọc file CSV: {file_path}")
 
         elif ext in ['.xls', '.xlsx']:
-            # File Excel thường không hỗ trợ chunking tốt như CSV, nên đọc toàn bộ
+            # File Excel thing không hỗ trợ chunking tốt như CSV, nên đọc toàn bộ
             try:
                 df = pd.read_excel(file_path, engine='openpyxl')
                 yield df, 'Excel Format'
