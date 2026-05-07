@@ -286,10 +286,13 @@ class MainWindow(QMainWindow):
         units = self.app_ctrl.get_all_units()
         self.unit_combo.blockSignals(True)
         self.unit_combo.setUpdatesEnabled(False)
+        if self.unit_combo.view().isVisible():
+            self.unit_combo.hidePopup()
         self.unit_combo.clear()
         self.unit_combo.addItems(["-- Select Unit --"] + units)
         self.unit_combo.setUpdatesEnabled(True)
         self.unit_combo.blockSignals(False)
+        self.unit_combo.updateGeometry()
         self.on_unit_changed(self.unit_combo.currentText())
     
     # ============ UNIT HANDLERS ============
