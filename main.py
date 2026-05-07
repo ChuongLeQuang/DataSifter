@@ -285,8 +285,10 @@ class MainWindow(QMainWindow):
         """Refresh unit list"""
         units = self.app_ctrl.get_all_units()
         self.unit_combo.blockSignals(True)
+        self.unit_combo.setUpdatesEnabled(False)
         self.unit_combo.clear()
         self.unit_combo.addItems(["-- Select Unit --"] + units)
+        self.unit_combo.setUpdatesEnabled(True)
         self.unit_combo.blockSignals(False)
         self.on_unit_changed(self.unit_combo.currentText())
     
