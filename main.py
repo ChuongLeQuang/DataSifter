@@ -432,11 +432,16 @@ class MainWindow(QMainWindow):
         if u == "-- Select Unit --":
             return
         
+        # Get current rules to preserve all_extracted_categories
+        current_rules = self.app_ctrl.get_rules(u)
+        
         rules = {
             "target_sum_cols": self._get_z_items(self.z_sum),
             "category_col": self._get_z_item(self.z_cat),
             "value_col": self._get_z_item(self.z_val),
             "traceability_keys": self._get_z_items(self.z_keys),
+            "categories_to_keep": current_rules.get("categories_to_keep", []),
+            "all_extracted_categories": current_rules.get("all_extracted_categories", [])
         }
         
         self.app_ctrl.save_rules(u, rules)
